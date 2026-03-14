@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { ClickTimer } from 'features/refExamples/ClickTimer'
-const components = ['ClickTimer'] as const
+import { PreviousInput } from 'features/refExamples/PreviousInput'
+
+const components = ['ClickTimer', 'PreviousInput'] as const
 type ComponentName = (typeof components)[number]
 
 const componentMap: Record<ComponentName, React.ReactNode> = {
   ClickTimer: <ClickTimer />,
+  PreviousInput: <PreviousInput />,
 }
 
 export function RefExamplesPage() {
