@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { ClickTimer } from 'features/refExamples/ClickTimer'
 import { PreviousInput } from 'features/refExamples/PreviousInput'
+import { FocusTracker } from 'features/refExamples/FocusTracker'
 
-const components = ['ClickTimer', 'PreviousInput'] as const
+const components = ['ClickTimer', 'PreviousInput', 'FocusTracker'] as const
 type ComponentName = (typeof components)[number]
 
 const componentMap: Record<ComponentName, React.ReactNode> = {
   ClickTimer: <ClickTimer />,
   PreviousInput: <PreviousInput />,
+  FocusTracker: <FocusTracker />,
 }
 
 export function RefExamplesPage() {
