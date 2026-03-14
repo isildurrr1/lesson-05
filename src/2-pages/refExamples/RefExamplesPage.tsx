@@ -1,0 +1,32 @@
+import { useState } from 'react'
+import { ClickTimer } from 'features/refExamples/ClickTimer'
+const components = ['ClickTimer'] as const
+type ComponentName = (typeof components)[number]
+
+const componentMap: Record<ComponentName, React.ReactNode> = {
+  ClickTimer: <ClickTimer />,
+}
+
+export function RefExamplesPage() {
+  const [active, setActive] = useState<ComponentName | null>(null)
+
+  return (
+    <div>
+      <nav style={{ display: 'flex', gap: '8px', padding: '12px', borderBottom: '1px solid #ccc' }}>
+        {components.map((name) => (
+          <button
+            key={name}
+            onClick={() => setActive(name)}
+            style={{ fontWeight: active === name ? 'bold' : 'normal' }}
+          >
+            {name}
+          </button>
+        ))}
+      </nav>
+
+      <main style={{ padding: '16px' }}>
+        {active ? componentMap[active] : <p>Выберите компонент</p>}
+      </main>
+    </div>
+  )
+}
